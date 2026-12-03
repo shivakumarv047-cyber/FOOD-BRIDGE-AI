@@ -13,12 +13,25 @@
     --color-charcoal: #2d2d2d;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: #faf8f5;
     color: #2d2d2d;
     font-family: 'Inter', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Devanagari', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: #d4e8d9;
+    color: #0a2113;
   }
 
   /* Indic font larger line-height for readability */
