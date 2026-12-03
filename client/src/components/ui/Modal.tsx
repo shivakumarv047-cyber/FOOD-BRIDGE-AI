@@ -58,24 +58,24 @@ export const Modal: React.FC<ModalProps> = ({
           maxWidths[maxWidth]
         )}
       >
-        <div className="flex items-center justify-between p-4 border-b border-charcoal-200">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-charcoal-200 bg-surface">
           <div>
-            {title && <h3 className="text-base font-semibold text-charcoal">{title}</h3>}
+            {title && <h3 className="font-display text-base font-bold text-charcoal-800">{title}</h3>}
             {description && (
-              <p className="text-xs text-charcoal-400 mt-0.5">{description}</p>
+              <p className="text-xs text-charcoal-500 mt-0.5">{description}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-charcoal-400 hover:text-charcoal rounded transition-colors"
+            className="p-1.5 text-charcoal-400 hover:text-charcoal hover:bg-surface-sunken rounded transition-colors"
             aria-label="Close"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-4 max-h-[70vh] overflow-y-auto">{children}</div>
+        <div className="p-5 max-h-[70vh] overflow-y-auto">{children}</div>
         {footer && (
-          <div className="flex items-center justify-end gap-2 p-4 border-t border-charcoal-200 bg-surface-sunken">
+          <div className="flex items-center justify-end gap-2.5 px-5 py-3.5 border-t border-charcoal-200 bg-surface-sunken">
             {footer}
           </div>
         )}

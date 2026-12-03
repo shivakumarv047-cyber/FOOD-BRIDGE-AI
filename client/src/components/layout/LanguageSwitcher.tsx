@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Globe } from "lucide-react";
 
 interface LanguageOption {
   code: string;
@@ -119,15 +119,16 @@ const LanguageSwitcher: React.FC = () => {
           setIsOpen((prev) => !prev);
           if (!isOpen) setFocusedIndex(0);
         }}
-        className="flex items-center gap-1.5 rounded border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-500"
+        className="flex items-center gap-1.5 rounded border border-charcoal-200 bg-surface-raised px-3 py-1.5 text-sm font-medium text-charcoal-700 shadow-sm hover:border-primary-300 hover:bg-surface-sunken/70 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label="Select language"
         style={{ borderRadius: "5px" }}
       >
+        <Globe className="h-3.5 w-3.5 text-primary" />
         <span>{currentLanguage.label}</span>
         <ChevronDown
-          className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`h-3.5 w-3.5 text-charcoal-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -136,8 +137,8 @@ const LanguageSwitcher: React.FC = () => {
           ref={listRef}
           role="listbox"
           aria-label="Available languages"
-          className="absolute right-0 z-50 mt-1 w-36 overflow-hidden border border-gray-200 bg-white shadow-lg"
-          style={{ borderRadius: "5px" }}
+          className="absolute right-0 z-50 mt-1.5 w-40 overflow-hidden border border-charcoal-200 bg-surface-raised py-1 shadow-modal"
+          style={{ borderRadius: "6px" }}
         >
           {languages.map((lang, index) => (
             <li
@@ -145,11 +146,11 @@ const LanguageSwitcher: React.FC = () => {
               role="option"
               aria-selected={lang.code === i18n.language}
               onClick={() => handleSelect(lang.code)}
-              className={`cursor-pointer px-3 py-2 text-sm ${
+              className={`cursor-pointer border-l-2 px-3 py-2 text-sm transition-colors ${
                 lang.code === i18n.language
-                  ? "bg-green-50 font-medium text-green-700"
-                  : "text-gray-700 hover:bg-gray-100"
-              } ${focusedIndex === index ? "bg-gray-100" : ""}`}
+                  ? "border-primary bg-primary-50 font-semibold text-primary-800"
+                  : "border-transparent text-charcoal-700 hover:bg-surface-sunken"
+              } ${focusedIndex === index ? "bg-surface-sunken" : ""}`}
             >
               {lang.label}
             </li>

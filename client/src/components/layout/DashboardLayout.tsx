@@ -58,8 +58,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       <Navbar isLoggedIn={true} user={user} onLogout={logout} />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar role={role} />
-        <main className="flex-1 overflow-y-auto bg-surface-sunken p-4 pb-20 md:p-6 md:pb-6">
-          <div className="mx-auto max-w-6xl">{children}</div>
+        <main className="flex-1 overflow-y-auto bg-surface-sunken p-4 pb-24 md:p-8 md:pb-8">
+          <div className="mx-auto max-w-6xl animate-fade-in">{children}</div>
         </main>
       </div>
       <MobileTabBar role={role} />

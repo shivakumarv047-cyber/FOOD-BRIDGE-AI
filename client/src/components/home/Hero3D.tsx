@@ -122,11 +122,11 @@ export const Hero3D: React.FC = () => {
   }
 
   return (
-    <div className="w-full h-64 sm:h-80 md:h-96 relative">
+    <div className="w-full h-64 sm:h-80 md:h-[360px] relative rounded-lg overflow-hidden bg-surface-sunken/40">
       <Suspense fallback={<HeroFallbackSVG />}>
         <Canvas
           orthographic
-          camera={{ position: [5, 5, 5], zoom: 45 }}
+          camera={{ position: [5, 5, 5], zoom: 48 }}
           className="w-full h-full"
         >
           <SceneContent />

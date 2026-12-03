@@ -1,8 +1,9 @@
-import React from 'react';
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { z } from "zod";
-import toast from "react-hot-toast";
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { z } from 'zod';
+import toast from 'react-hot-toast';
+import { Mail } from 'lucide-react';
+import { Input, Textarea, Button } from '@/components/ui';
 
 const contactSchema = z.object({
   name: z.string().min(1),
@@ -15,15 +16,15 @@ type ContactForm = z.infer<typeof contactSchema>;
 const ContactPage: React.FC = () => {
   const { t } = useTranslation();
   const [form, setForm] = useState<ContactForm>({
-    name: "",
-    email: "",
-    message: "",
+    name: '',
+    email: '',
+    message: '',
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ContactForm, string>>>({});
   const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -47,103 +48,70 @@ const ContactPage: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(result.data),
       });
       if (!response.ok) throw new Error();
-      toast.success(t("contact.sent"));
-      setForm({ name: "", email: "", message: "" });
+      toast.success(t('contact.sent'));
+      setForm({ name: '', email: '', message: '' });
     } catch {
-      toast.error(t("contact.error"));
+      toast.error(t('contact.error'));
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div className="bg-white py-16">
-      <div className="mx-auto max-w-lg px-4">
-        <h1 className="text-3xl font-bold text-gray-900">
-          {t("contact.title")}
-        </h1>
+    <div className="bg-surface py-14 sm:py-16">
+      <div className="mx-auto max-w-lg px-4 sm:px-6">
+        <div className="rounded-lg border border-charcoal-200 bg-surface-raised p-6 shadow-card sm:p-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded border border-primary-100 bg-primary-50 text-primary">
+              <Mail className="h-5 w-5" />
+            </div>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-charcoal-800 sm:text-3xl">
+              {t('contact.title')}
+            </h1>
+          </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-gray-700"
-            >
-              {t("contact.name")}
-            </label>
-            <input
+          <form onSubmit={handleSubmit} className="mt-6 space-y-5" noValidate>
+            <Input
               id="name"
               name="name"
               type="text"
+              label={t('contact.name')}
               value={form.name}
               onChange={handleChange}
-              className={`mt-1 block w-full rounded border px-3 py-2 text-sm text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600 ${
-                errors.name ? "border-red-500" : "border-gray-300"
-              }`}
+              error={errors.name}
             />
-            {errors.name && (
-              <p className="mt-1 text-xs text-red-600">{errors.name}</p>
-            )}
-          </div>
 
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
-            >
-              {t("contact.email")}
-            </label>
-            <input
+            <Input
               id="email"
               name="email"
               type="email"
+              label={t('contact.email')}
               value={form.email}
               onChange={handleChange}
-              className={`mt-1 block w-full rounded border px-3 py-2 text-sm text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600 ${
-                errors.email ? "border-red-500" : "border-gray-300"
-              }`}
+              error={errors.email}
             />
-            {errors.email && (
-              <p className="mt-1 text-xs text-red-600">{errors.email}</p>
-            )}
-          </div>
 
-          <div>
-            <label
-              htmlFor="message"
-              className="block text-sm font-medium text-gray-700"
-            >
-              {t("contact.message")}
-            </label>
-            <textarea
+            <Textarea
               id="message"
               name="message"
               rows={5}
+              label={t('contact.message')}
               value={form.message}
               onChange={handleChange}
-              className={`mt-1 block w-full rounded border px-3 py-2 text-sm text-gray-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600 ${
-                errors.message ? "border-red-500" : "border-gray-300"
-              }`}
+              error={errors.message}
             />
-            {errors.message && (
-              <p className="mt-1 text-xs text-red-600">{errors.message}</p>
-            )}
-          </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="rounded bg-green-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-600 focus:ring-offset-2 disabled:opacity-50"
-          >
-            {t("contact.send")}
-          </button>
-        </form>
+            <Button type="submit" fullWidth loading={submitting}>
+              {t('contact.send')}
+            </Button>
+          </form>
+        </div>
       </div>
     </div>
   );

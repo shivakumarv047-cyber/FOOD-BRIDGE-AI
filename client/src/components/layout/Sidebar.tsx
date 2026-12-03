@@ -229,7 +229,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ role, onItemClick }) => {
       </div>
 
       {/* Nav Items */}
-      <nav className="flex flex-1 flex-col gap-1 p-2">
+      <nav className="flex flex-1 flex-col gap-1 p-2.5">
         {navItems.map((item) => (
           <NavLink
             key={item.to}
@@ -237,10 +237,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ role, onItemClick }) => {
             end={item.to === "/donor" || item.to === "/ngo" || item.to === "/driver" || item.to === "/admin"}
             onClick={onItemClick}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-colors border-l-4 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 ${
+              `flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-all duration-150 border-l-4 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 ${
                 isActive
-                  ? "border-primary text-charcoal font-semibold bg-surface-sunken"
-                  : "border-transparent text-charcoal-600 hover:text-charcoal hover:bg-surface-sunken"
+                  ? "border-primary text-primary-800 font-semibold bg-primary-50/75"
+                  : "border-transparent text-charcoal-600 hover:text-charcoal-900 hover:bg-surface-sunken"
               } ${isCollapsed ? "justify-center" : ""}`
             }
             style={{ borderRadius: "4px" }}

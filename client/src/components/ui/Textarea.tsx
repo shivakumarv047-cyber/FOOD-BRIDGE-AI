@@ -31,10 +31,10 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           value={value}
           maxLength={maxLength}
           className={clsx(
-            'w-full rounded border bg-surface-raised px-3 py-2 text-sm text-charcoal placeholder-charcoal-400 transition-colors duration-200 resize-y',
-            'focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary',
+            'w-full rounded border bg-surface-raised px-3.5 py-2.5 text-sm text-charcoal placeholder-charcoal-400 shadow-sm transition-all duration-150 resize-y',
+            'focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary',
             error
-              ? 'border-error focus:ring-error focus:border-error'
+              ? 'border-error focus:ring-error/20 focus:border-error'
               : 'border-charcoal-200 hover:border-charcoal-300',
             props.disabled && 'bg-charcoal-50 cursor-not-allowed opacity-75',
             className

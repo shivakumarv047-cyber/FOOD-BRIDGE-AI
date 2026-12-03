@@ -48,30 +48,48 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [navigate]);
 
   const activeLinkClass =
-    "text-primary border-b-2 border-primary";
+    "text-primary-700 bg-primary-50/70 border-b-2 border-primary font-semibold";
   const inactiveLinkClass =
-    "text-charcoal hover:text-primary border-b-2 border-transparent";
+    "text-charcoal-600 hover:text-primary hover:bg-surface-sunken/70 border-b-2 border-transparent";
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-charcoal-200 bg-surface-raised shadow-sm">
+    <header className="sticky top-0 z-40 w-full border-b border-charcoal-200/80 bg-surface-raised shadow-navbar">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Left: Logo */}
+        {/* Left: Brand Emblem + Wordmark */}
         <Link
           to="/"
-          className="flex items-center gap-2 text-xl font-bold text-primary"
+          className="group flex items-center gap-2.5 text-xl font-bold tracking-tight text-charcoal-800 transition-colors hover:text-primary"
         >
-          <span>FoodBridge</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded border border-primary-600 bg-primary text-white shadow-sm transition-transform duration-200 group-hover:scale-[1.03]">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-[18px] w-[18px]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 16c0-4.5 4-8 9-8s9 3.5 9 8" />
+              <path d="M3 16h18" />
+              <path d="M8 16v3" />
+              <path d="M16 16v3" />
+              <circle cx="12" cy="5.5" r="1.5" fill="#f19a3e" stroke="none" />
+            </svg>
+          </span>
+          <span className="font-display tracking-tight text-primary-800">FoodBridge</span>
         </Link>
 
         {/* Center: Desktop Nav Links */}
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-1.5 md:flex">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.to === "/"}
               className={({ isActive }) =>
-                `pb-1 text-sm font-medium transition-colors ${
+                `rounded-t px-3 py-2 text-sm font-medium transition-all duration-150 ${
                   isActive ? activeLinkClass : inactiveLinkClass
                 }`
               }
@@ -138,16 +156,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </div>
           ) : (
-            <div className="hidden items-center gap-2 sm:flex">
+            <div className="hidden items-center gap-2.5 sm:flex">
               <Link
                 to="/login"
-                className="rounded border border-primary px-4 py-1.5 text-sm font-medium text-primary hover:bg-primary-50 transition-colors"
+                className="rounded border border-charcoal-200 bg-surface-raised px-4 py-1.5 text-sm font-medium text-charcoal-700 hover:border-primary hover:text-primary hover:bg-primary-50/40 transition-all duration-150"
               >
                 {t("nav.login")}
               </Link>
               <Link
                 to="/register"
-                className="rounded bg-primary px-4 py-1.5 text-sm font-medium text-white hover:bg-primary-600 transition-colors"
+                className="rounded border border-primary-700 bg-primary px-4 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-600 transition-all duration-150"
               >
                 {t("nav.register")}
               </Link>

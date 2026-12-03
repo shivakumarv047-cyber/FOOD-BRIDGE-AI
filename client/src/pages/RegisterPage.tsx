@@ -215,24 +215,24 @@ export const RegisterPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-[80vh] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-[82vh] bg-surface flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="flex justify-end px-4 sm:px-0 mb-4">
+        <div className="flex justify-end mb-4">
           <LanguageSwitcher />
         </div>
-        <h2 className="text-center text-2xl sm:text-3xl font-bold tracking-tight text-charcoal">
+        <h2 className="text-center font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-charcoal-800">
           {t('auth.registerTitle')}
         </h2>
         <p className="mt-2 text-center text-sm text-charcoal-500">
           {t('auth.hasAccount')}{' '}
-          <Link to="/login" className="font-medium text-primary hover:text-primary-700">
+          <Link to="/login" className="font-semibold text-primary hover:text-primary-700 hover:underline">
             {t('nav.login')}
           </Link>
         </p>
       </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-surface-raised py-8 px-4 shadow-card rounded-lg sm:px-10 border border-charcoal-200">
+      <div className="mt-7 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-surface-raised py-8 px-5 shadow-card rounded-lg sm:px-9 border border-charcoal-200 border-t-4 border-t-primary">
           <form className="space-y-4" onSubmit={handleSubmit}>
             {error && (
               <div className="p-3 text-xs bg-red-50 border border-red-200 text-error rounded">
@@ -241,40 +241,43 @@ export const RegisterPage: React.FC = () => {
             )}
 
             <div>
-              <label className="block text-sm font-medium text-charcoal mb-1">
+              <label className="block text-sm font-medium text-charcoal mb-1.5">
                 {t('auth.selectRole')}
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => setRole('donor')}
-                  className={`p-2.5 text-sm font-medium rounded border transition-colors ${
+                  className={`p-2.5 text-sm font-semibold rounded border transition-all duration-150 ${
                     role === 'donor'
-                      ? 'bg-primary text-white border-primary'
-                      : 'bg-surface text-charcoal border-charcoal-200 hover:bg-charcoal-50'
+                      ? 'bg-primary text-white border-primary-700 shadow-sm'
+                      : 'bg-surface text-charcoal-700 border-charcoal-200 hover:border-primary-300 hover:bg-surface-sunken'
                   }`}
+                  style={{ borderRadius: '5px' }}
                 >
                   {t('auth.roleDonor')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setRole('ngo')}
-                  className={`p-2.5 text-sm font-medium rounded border transition-colors ${
+                  className={`p-2.5 text-sm font-semibold rounded border transition-all duration-150 ${
                     role === 'ngo'
-                      ? 'bg-primary text-white border-primary'
-                      : 'bg-surface text-charcoal border-charcoal-200 hover:bg-charcoal-50'
+                      ? 'bg-primary text-white border-primary-700 shadow-sm'
+                      : 'bg-surface text-charcoal-700 border-charcoal-200 hover:border-primary-300 hover:bg-surface-sunken'
                   }`}
+                  style={{ borderRadius: '5px' }}
                 >
                   {t('auth.roleNGO')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setRole('driver')}
-                  className={`p-2.5 text-sm font-medium rounded border transition-colors ${
+                  className={`p-2.5 text-sm font-semibold rounded border transition-all duration-150 ${
                     role === 'driver'
-                      ? 'bg-primary text-white border-primary'
-                      : 'bg-surface text-charcoal border-charcoal-200 hover:bg-charcoal-50'
+                      ? 'bg-primary text-white border-primary-700 shadow-sm'
+                      : 'bg-surface text-charcoal-700 border-charcoal-200 hover:border-primary-300 hover:bg-surface-sunken'
                   }`}
+                  style={{ borderRadius: '5px' }}
                 >
                   {t('auth.roleDriver')}
                 </button>

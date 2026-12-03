@@ -47,19 +47,25 @@ export const StatCard: React.FC<StatCardProps> = ({
   return (
     <div
       className={clsx(
-        'bg-surface-raised rounded-lg border border-charcoal-200 p-4 shadow-card',
+        'bg-surface-raised rounded-lg border border-charcoal-200/90 border-t-2 border-t-primary p-5 shadow-card transition-all duration-200 hover:shadow-card-hover',
         className
       )}
     >
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-charcoal-400">{label}</span>
-        {icon && <div className="text-primary">{icon}</div>}
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs font-semibold uppercase tracking-wider text-charcoal-500">
+          {label}
+        </span>
+        {icon && (
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-primary-100 bg-primary-50 text-primary">
+            {icon}
+          </div>
+        )}
       </div>
-      <div className="mt-2 flex items-baseline gap-1">
-        <span className="text-2xl font-bold text-charcoal tracking-tight">
+      <div className="mt-3 flex items-baseline gap-1.5">
+        <span className="font-display text-3xl font-bold tracking-tight text-charcoal-800 tabular-nums">
           {displayValue.toLocaleString()}
         </span>
-        {unit && <span className="text-xs text-charcoal-400">{unit}</span>}
+        {unit && <span className="text-xs font-medium text-charcoal-500">{unit}</span>}
       </div>
     </div>
   );
